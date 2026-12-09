@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SigninScreen extends StatefulWidget {
   const SigninScreen({super.key});
@@ -15,6 +16,43 @@ class _SigninScreenState extends State<SigninScreen> {
   String _errorText = "";
   bool _issignedin = false;
   bool _obsecurepassword = true;
+
+  void signIn() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String savedUsername = prefs.getString('username') ?? '';
+    final String savedPassword = prefs.getString('password') ?? '';
+    final String enteredUsername = _usernameController.text.trim();
+    final String enteredPassword = _passwordController.text.trim();
+    print(savedUsername);
+    if (enteredUsername.isEmpty || enteredPassword.isEmpty) {
+      setState(() {
+        _errorText = "Nama Pengguna dan Password harus diisi";
+      });
+      return;
+    }
+
+    if (savedUsername.isEmpty || savedPassword.isEmpty) {
+      setState(() {
+        _errorText = "Pengguna belum terdaftar. Silakan daftar terlebih dahulu";
+      });
+      return;
+    }
+
+    if (enteredUsername == savedUsername && enteredPassword == savedPassword) {
+      setState(() {
+        _errorText = '';
+        _issignedin = true;
+        prefs.setBool('issignedin', true);
+
+        WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+          Navigator.of(context.popUntil(route) => route.isFirst);
+        },);
+        WidgetsBinding.instance
+      }else{
+        setstate();
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +99,12 @@ class _SigninScreenState extends State<SigninScreen> {
                 ),
                 //todo 7
                 const SizedBox(height: 20),
-                ElevatedButton(onPressed: () {}, child: const Text('sign in')),
+                ElevatedButton(
+                  onPressed: () {
+                    signIn();
+                  },
+                  child: const Text('sign in'),
+                ),
                 //todo 8
                 const SizedBox(height: 10),
                 RichText(
@@ -78,7 +121,11 @@ class _SigninScreenState extends State<SigninScreen> {
                           color: Colors.blue,
                           decoration: TextDecoration.underline,
                         ),
-                        recognizer: TapGestureRecognizer()..onTap = () {},
+                        recognizer:
+                            TapGestureRecognizer()
+                              ..onTap = () {
+                                Navigator.pushNamed(context, '/signup');
+                              },
                       ),
                     ],
                   ),
