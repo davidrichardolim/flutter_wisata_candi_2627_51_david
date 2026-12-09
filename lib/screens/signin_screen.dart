@@ -1,3 +1,5 @@
+// ignore_for_file: unused_field
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,7 +25,7 @@ class _SigninScreenState extends State<SigninScreen> {
     final String savedPassword = prefs.getString('password') ?? '';
     final String enteredUsername = _usernameController.text.trim();
     final String enteredPassword = _passwordController.text.trim();
-    print(savedUsername);
+    // print(savedUsername);
     if (enteredUsername.isEmpty || enteredPassword.isEmpty) {
       setState(() {
         _errorText = "Nama Pengguna dan Password harus diisi";
@@ -38,18 +40,21 @@ class _SigninScreenState extends State<SigninScreen> {
       return;
     }
 
-    if (enteredUsername == savedUsername && enteredPassword == savedPassword) {
-      setState(() {
-        _errorText = '';
-        _issignedin = true;
-        prefs.setBool('issignedin', true);
+    if (savedUsername == enteredUsername && savedPassword == enteredPassword) {
+      _errorText = "";
+      _issignedin = true;
+      prefs.setBool('isSignedIn', true);
 
-        WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-          Navigator.of(context.popUntil(route) => route.isFirst);
-        },);
-        WidgetsBinding.instance
-      }else{
-        setstate();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      });
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.pushNamed(context, '/');
+      });
+    } else {
+      setState(() {
+        _errorText = "Nama pengguna atau sandi salah";
       });
     }
   }

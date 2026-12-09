@@ -172,7 +172,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _namaController = TextEditingController();
 
   String _errorText = "";
-  bool _isSignedIn = false;
+  bool issignedin = false;
   bool _obscurePassword = true;
 
   void signup() async {
@@ -279,7 +279,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         _errorText = "";
                       });
 
-                      SignUp();
+                      signup();
                     },
                     child: const Text('Sign Up'),
                   ),

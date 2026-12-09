@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_wisata_candi_2627_51/data/candi_data.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/favorite_provider.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/detail_contoh.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/detail_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/home_screen.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/main_screen.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/profile.screens.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/search_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/sign_up_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/signin_screen.dart';
 import 'package:provider/provider.dart';

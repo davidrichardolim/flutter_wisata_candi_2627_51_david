@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
+// import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/favorite_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -33,7 +33,7 @@ class _ProfilescreenState extends State<Profilescreen> {
   @override
   Widget build(BuildContext context) {
     final favoriteCount = context.watch<FavoriteProvider>().count;
-    final auth = context.watch<AuthProvider>();
+    // final auth = context.watch<AuthProvider>();
 
     return Scaffold(
       body: Stack(
@@ -165,14 +165,18 @@ class _ProfilescreenState extends State<Profilescreen> {
               const SizedBox(height: 4),
               Divider(color: Colors.deepPurple[100]),
               const SizedBox(height: 16),
-              auth.isSignedIn
+              issignedin
                   ? TextButton(
-                    onPressed: () => context.read<AuthProvider>().signOut(),
+                    onPressed: () {
+                      // => context.read<AuthProvider>().signOut(),
+                    },
                     child: const Text('Sign Out'),
                   )
                   : TextButton(
-                    onPressed: () => context.read<AuthProvider>().signIn,
-                    child: const Text('Sign In'),
+                    onPressed: () {
+                      signIn();
+                    },
+                    child: const Text('Signed In'),
                   ),
               //todo 5
               // void () {
