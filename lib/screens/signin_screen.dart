@@ -45,6 +45,10 @@ class _SigninScreenState extends State<SigninScreen> {
       _issignedin = true;
       prefs.setBool('isSignedIn', true);
 
+      print("Terdaftar!!!");
+      print(savedUsername);
+      print(savedPassword);
+
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.of(context).popUntil((route) => route.isFirst);
       });
@@ -56,6 +60,8 @@ class _SigninScreenState extends State<SigninScreen> {
       setState(() {
         _errorText = "Nama pengguna atau sandi salah";
       });
+
+      print("Tidak masuk!!!");
     }
   }
 

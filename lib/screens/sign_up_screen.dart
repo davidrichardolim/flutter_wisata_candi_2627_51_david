@@ -210,7 +210,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     // TODO: implement dispose
     _namaController.dispose();
     _passwordController.dispose();
-    _passwordController.dispose();
     super.dispose();
   }
 

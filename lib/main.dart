@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/favorite_provider.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/home_screen.dart';
+import 'package:flutter_wisata_candi_2627_51/screens/main_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/sign_up_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/signin_screen.dart';
 import 'package:provider/provider.dart';
@@ -40,7 +41,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
 
-      home: SigninScreen(),
+      home: Mainscreen(),
       initialRoute: '/',
       routes: {
         '/homescreen': (context) => const Homescreen(),
